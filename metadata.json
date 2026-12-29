@@ -1,0 +1,6 @@
+{
+  "name": "小酉千卷｜晚唐博物水墨 3D 遊戲",
+  "description": "改編自《酉陽雜俎》三十卷藍圖的 3D 博物冒險遊戲，包含小酉山藏書木架、六大可遊玩關卡、四藝機制、寫實 GLB 模型替換工坊與實體碰撞系統。",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

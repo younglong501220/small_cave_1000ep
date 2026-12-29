@@ -1,0 +1,89 @@
+@import "tailwindcss";
+
+@layer base {
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: #14110e;
+    color: #efe6d5;
+    font-family: "Noto Serif TC", "Songti TC", "PMingLiU", Georgia, serif;
+    user-select: none;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  input,
+  select,
+  textarea {
+    user-select: text;
+  }
+}
+
+.ink-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+
+.ink-scrollbar::-webkit-scrollbar-track {
+  background: rgba(20, 15, 11, 0.6);
+}
+
+.ink-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(201, 169, 110, 0.4);
+  border-radius: 3px;
+}
+
+.ink-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(201, 169, 110, 0.65);
+}
+
+@keyframes seal-stamp-in {
+  0% {
+    opacity: 0;
+    transform: scale(1.65) rotate(-14deg);
+    filter: blur(2px);
+  }
+  58% {
+    opacity: 1;
+    transform: scale(0.94) rotate(var(--seal-tilt, 0deg));
+    filter: blur(0px);
+  }
+  80% {
+    transform: scale(1.04) rotate(var(--seal-tilt, 0deg));
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(var(--seal-tilt, 0deg));
+  }
+}
+
+@keyframes seal-ink-ripple {
+  0% {
+    opacity: 0.72;
+    transform: scale(0.7);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.55);
+  }
+}
+
+.seal-stamp-animate {
+  animation: seal-stamp-in 0.56s cubic-bezier(0.22, 1.15, 0.36, 1) both;
+}
+
+.seal-ink-ripple {
+  animation: seal-ink-ripple 0.9s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .seal-stamp-animate,
+  .seal-ink-ripple {
+    animation: none;
+    transform: rotate(var(--seal-tilt, 0deg));
+  }
+}
+
